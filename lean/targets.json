@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-040352-6699-DistinctPrimorialCoprimeGapsGrowWithTheMaximumGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a17acae1a9066291296fd09d189fb9e5bdad77b4fc673c1763208c3f797acac6",
+      "source": {
+        "revision": "6418fef55bc779456d0c79cc46f3699eb2abfc97",
+        "path": "README.md",
+        "sha256": "9678a34897d24b94474cfab68f02da40d544eb834115981e7915c1e7beb8c96b",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some Problems on Number Theory, printed p. 232, paragraph between equations (17) and (18). Erdős Problems no. 854, second question, supplies the finite-list wording.",
+        "prior_credit": "Paul Erdős posed the constant-proportion question. Erdős credits Lacampagne and Selfridge with the finite example for the sixth primorial concerning the stronger claim that every even value below the maximum occurs. T. F. Bloom’s index gives the second question in its current wording."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $c>0$ and an integer $K\\ge 2$ such that every integer $k\\ge K$ satisfies\n$$|G_k|\\ge c M_k\\,?$$\nHere $|G_k|$ counts each distinct even gap value once.",
+          "title": "A lower bound on the number of distinct gaps between consecutive integers coprime to a primorial (Erdős Problem 854)",
+          "value": "The proposition asks whether the number of realized gap sizes stays at least a fixed positive fraction of the largest gap for all sufficiently large prime counts."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$ 和整数 $K\\ge 2$，使得每个整数 $k\\ge K$ 都满足\n$$|G_k|\\ge c M_k\\,?$$\n这里 $|G_k|$ 对每个实际出现的不同偶间隔值只计一次。",
+          "title": "素数连乘积的相邻互素整数之间不同间隔值个数的下界（埃尔德什第 854 题）",
+          "value": "命题检验随着参与连乘的素数增多，实际出现的不同间隔值个数能否始终达到最大间隔的同一固定正比例。"
+        }
+      }
+    }
+  }
 }
