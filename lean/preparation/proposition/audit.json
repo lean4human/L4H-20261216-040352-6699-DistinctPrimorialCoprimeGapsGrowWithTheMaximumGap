@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=2 时乘积为 2×3=6，k=3 时为 30。即使定义可接受 k=0 或 k=1，阈值也排除这些情况。",
+      "clause": "primorial",
+      "conclusion": "Lean 的 primorial k 与题面所记的 n_k 相同。取模数和选取互素整数由该同一连乘积衔接。",
+      "definitions": "Finset.range k 取 0 到 k−1，Nat.nth Nat.Prime 从零起取素数，故乘积正好是 p_1 到 p_k。",
+      "dependencies": "冻结声明使用 Mathlib 的 Nat.nth、Nat.Prime 与有限集合乘积。固定 Formal Conjectures 的 kthPrimorial 给出相同零基索引。",
+      "hypotheses": "主命题只比较 k≥K≥2 的模数，n_k 含因子 2 和 3。与题面使用整数 k≥2 等价。",
+      "nonvacuity": "质数有无穷多个。每个有限 k 的连乘积都存在，仍有无穷多个 k 可用于任一有限阈值。",
+      "quantifiers": "k 在最终的全称量化中逐个选取，对每个 k 按相同规则创建自己的素数连乘积。",
+      "scope_and_credit": "取首 k 个素数来自 Erdős 原刊第 231、232 页及 Bloom 的第 854 题题面。量化范围固定在素数连乘积。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n_2=6 时有限列表是 1、5，恰好产生间隔 4。跨向下一周期的 5 到 7 不属于该配对。",
+      "clause": "finite-adjacent-gaps",
+      "conclusion": "每对输出对应一项 a_{i+1}−a_i，toFinset 把输出值去重。最后一个列表项随较短的 tail 停止配对。",
+      "definitions": "range n 配合 0<a 与 Nat.Coprime 保留 [1,n_k−1] 内的全部互素整数。与 residues.tail 配对正好求相邻差。",
+      "dependencies": "静态核对 Finset.filter、sort、List.tail 与 zipWith 的组合。直接读取第 854 题第二问所在段的有限端点。",
+      "hypotheses": "n_k≥6 使 1 与 n_k−1 为两个不同的互素端点。有限集合的排序给出无重复的递增列表。",
+      "nonvacuity": "由两个相异端点得到 m_k≥2，故配对总会产生至少一个值。递增性使自然数减法的输出为正。",
+      "quantifiers": "固定 k 后先取每个满足范围与互素条件的 a，再只对排序中 1≤i<m_k 的相邻位置配对。",
+      "scope_and_credit": "有限排列按 Bloom 的第 854 题题面和 Erdős 原著第 230 页的端点定义。检查周期边界只用来核对与原刊计数的关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=2 的 G_2 只有 4。k=6 时 M_6=22 出现两次但只计一个值，20 缺席，独立枚举得到 |G_6|=10。",
+      "clause": "maximum-and-distinct-even-values",
+      "conclusion": "Lean 的 maxGap 对应 M_k，evenGapCount 对应 |G_k|。最大值 M_k 无论在列表中出现多少次，都恰计一次。",
+      "definitions": "gaps.sup id 取非空自然数间隔集的最大元。对 gaps 按 d%2=0 筛选并取 card 给出不同偶间隔的数量。",
+      "dependencies": "使用冻结 Lean 的有限集合去重、sup 与偶数过滤。第 232 页记录 J(30030)=22 与 20 缺失，有限列表计算重现该实例。",
+      "hypotheses": "2 整除 n_k，任何与 n_k 互素的整数都是奇数。相邻的两个奇数之差为偶数，所以偶数过滤保留 G_k 全部元素。",
+      "nonvacuity": "有限排列有间隔，最大元必在间隔集中。k≥3 时有内部的 2 和首间隔 p_{k+1}−1≥6，删掉最大值后仍有值。",
+      "quantifiers": "每个合格 k 分别形成自己的 G_k 和 M_k。集合去重后，每个实际出现的偶间隔值恰贡献一次。",
+      "scope_and_credit": "Erdős 原刊的 t<J(n) 排除最大值，Bloom 第二问将其纳入。相差一项经固定常数缩放得到等价的渐近比例问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把 K 提高到至少 3 后可用 D_k−1≥D_k/2。把正比例缩小至低于有限前段的正比值，便可改写为原刊 k≥3 的逐项严格下界。",
+      "clause": "uniform-positive-proportion",
+      "conclusion": "冻结 Lean 的 c * (maxGap : ℝ) ≤ (evenGapCount : ℝ) 对应双语题面的 |G_k|≥cM_k。否证要求对每个 c>0 和 K≥2 都有 k≥K 使不等式反向且严格。",
+      "definitions": "c 衡量不同偶间隔值个数与最大值的比例，比较前把由集合产生的最大值与基数显式转为实数。",
+      "dependencies": "E854 的 ≫ 量词对应固定 Formal Conjectures 第 ii 问的 atTop 最终成立。对自然数，最终成立等价于从某个显式阈值起处处成立。",
+      "hypotheses": "阈值 K≥2 保证间隔集非空且只考察含素因子 2 的模数。严格正性排除常数为零时的平凡下界。",
+      "nonvacuity": "任意有限 K 后仍有无穷多个 k 且 M_k>0。要求所有这些 k 的比值同时有同一正下界，有限计算只能核对相应个例。",
+      "quantifiers": "Lean 明写 ∃ c : ℝ，0<c，随后 ∃ K : ℕ，2≤K，最后 ∀ k : ℕ，K≤k → …。c 与 K 一旦选定便对所有这些 k 共用。",
+      "scope_and_credit": "比例问题由 Erdős 在 1986 年论文印刷第 232 页提出。Lacampagne 与 Selfridge 的实例否证旧全覆盖断言，Ziller 的初始段和论坛所报的部分结果也只覆盖相应范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3fa7b30a74597732c213350d73a2c8ed2a776397ab5cf079390fa44cefe56f4",
+  "repository": "lean4human/L4H-20261216-040352-6699-DistinctPrimorialCoprimeGapsGrowWithTheMaximumGap",
+  "reviewer_operation": "site-review-49OZHmzeCm1rOzs8dN6Splfkmy8n4rcdRgm163qtXwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读原刊印刷第 230、232 页和 E854 第二问。第 232 页段首取首 k 个素数之积且 k≥3，比例句混用 n、J(n) 与 J(n_k)，在该段取 n=n_k。有限排列对 k≥3 至少有间隔 2 和首间隔 p_{k+1}−1≥6。令 m=n_k/2，内部的 m−4 与 m−2 都是奇数且模每个奇素因子分别为 −4、−2，中间整数为偶数，故相差 2 的两端相邻。周期延拓只新增一个值为 2 的跨界间隔，因此与有限排列在 k≥3 的不同值集合相同。M_k 必出现，原刊计数 D_k−1，索引计数 D_k=|G_k|。原严格下界推出含最大值的弱下界。反过来用 D_k−1≥D_k/2，再把 c 缩为 c/4，可得充分大 k 的严格下界。对于有限的 3≤k<K，(D_k−1)/M_k 均为正，常数再缩至低于这些比值即可。k=2 的排除最大值计数为零，正好说明原刊段首 k≥3 的边界有意义。对本站命题，一个证明给出统一正比例，一个否证说明每个正比例在任意阈值之后仍有违例。两个方向均回答索引第二问。 https://users.renyi.hu/~p_erdos/1986-16.pdf#page=6 https://users.renyi.hu/~p_erdos/1986-16.pdf#page=8 https://www.erdosproblems.com/854#content",
+  "source_digest": "9678a34897d24b94474cfab68f02da40d544eb834115981e7915c1e7beb8c96b",
+  "target_id": "proposition"
+}
