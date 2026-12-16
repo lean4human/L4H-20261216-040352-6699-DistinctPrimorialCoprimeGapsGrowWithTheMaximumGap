@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a17acae1a9066291296fd09d189fb9e5bdad77b4fc673c1763208c3f797acac6",
-      "source": {
-        "revision": "6418fef55bc779456d0c79cc46f3699eb2abfc97",
-        "path": "README.md",
-        "sha256": "9678a34897d24b94474cfab68f02da40d544eb834115981e7915c1e7beb8c96b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some Problems on Number Theory, printed p. 232, paragraph between equations (17) and (18). Erdős Problems no. 854, second question, supplies the finite-list wording.",
-        "prior_credit": "Paul Erdős posed the constant-proportion question. Erdős credits Lacampagne and Selfridge with the finite example for the sixth primorial concerning the stronger claim that every even value below the maximum occurs. T. F. Bloom’s index gives the second question in its current wording."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c>0$ and an integer $K\\ge 2$ such that every integer $k\\ge K$ satisfies\n$$|G_k|\\ge c M_k\\,?$$\nHere $|G_k|$ counts each distinct even gap value once.",
@@ -35,7 +23,43 @@
           "title": "素数连乘积的相邻互素整数之间不同间隔值个数的下界（埃尔德什第 854 题）",
           "value": "命题检验随着参与连乘的素数增多，实际出现的不同间隔值个数能否始终达到最大间隔的同一固定正比例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 k=2 时，有限列表是 1、5，G_2={4}。周期延拓会额外加入 2。k≥3 时内部已有 2，延拓才不改变间隔值集合。k<2 不进入阈值后的全称范围。",
+        "correspondence": {
+          "conclusion": "同一个 c>0 使所有 k≥K 满足 cM_k≤|G_k|。Lean 把最大自然数间隔和不同偶间隔的基数转成实数再作乘法与比较。",
+          "correspondence": "当 k≥3 时有限排列已有间隔 2 和至少为 6 的首间隔。排除最大值的计数是 |G_k|−1，至少为 |G_k|/2。缩小常数可把含最大值的弱不等式换成不含最大值的严格下界。对有限的前段再取更小的常数即可覆盖原段的每个 k≥3。",
+          "definitions": "第 230 页定义 J(n)。同版双语题面以首 k 个素数的乘积为模数，取从 1 到 n_k−1 的递增互素列表。Lean 用 Finset.range、排序、与尾部配对、toFinset 和 sup id 依次落实这些对象。",
+          "hypotheses": "k 和阈值 K 都是整数且 k≥K≥2，因此 Lean 可用自然数。c 是实数且 c>0，位于对 K 与 k 的量化外层。定义所需的非空与偶性由 k≥2 推出。",
+          "reviewer": "site-review-49OZHmzeCm1rOzs8dN6Splfkmy8n4rcdRgm163qtXwI",
+          "scope": "本站冻结目标对应第 854 题第二问。原刊第六个素数连乘积的例子针对全覆盖，式（17）是间隔平方和，式（18）和（19）讨论间隔的位置与次数。1985 年第 80 页讨论最小缺失间隔。",
+          "source_statement": "Erdős 原刊印刷第 232 页在式（17）和（18）之间问，小于 J(n) 且实际出现的间隔值是否多于 cJ(n_k)。此处按同段的素数连乘积 n=n_k 解读。Erdős Problems 第 854 题第二问把最大间隔值也纳入计数。 https://users.renyi.hu/~p_erdos/1986-16.pdf#page=8 https://www.erdosproblems.com/854#content"
+        },
+        "dependencies": "静态比对使用冻结文件中的 Mathlib 定义。原文对照采用第 230、232 页的扫描件、E854 固定快照及同版管理详情。KaTeX 0.19.1 严格解析通过两种语言各 14 段公式。",
+        "domains": "素数按大小从 2 起排列。保留的剩余类代表及间隔值均为自然数，已排序的正整数差可用 Lean 自然数减法。比例常数与不等式在实数域中。",
+        "evidence": {
+          "audit_sha256": "17713b5b189b0142c33b7e65dcdd1b724faf0c39dc0b72bf56dfcdddeeefa4e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3fa7b30a74597732c213350d73a2c8ed2a776397ab5cf079390fa44cefe56f4"
+        },
+        "nonvacuity": "当 k≥2 时 n_k≥6，端点 1 与 n_k−1 不同且都与 n_k 互素。因此有限间隔集非空，M_k>0。每个有限阈值之后都有自然数 k，正比例下界施加了实质约束。",
+        "preparer": "site-publication-6418fef55bc779456d0c79cc46f3699eb2abfc97",
+        "reviewer": "site-review-49OZHmzeCm1rOzs8dN6Splfkmy8n4rcdRgm163qtXwI",
+        "source_sha256": "9678a34897d24b94474cfab68f02da40d544eb834115981e7915c1e7beb8c96b",
+        "target_digest": "a17acae1a9066291296fd09d189fb9e5bdad77b4fc673c1763208c3f797acac6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some Problems on Number Theory, printed p. 232, paragraph between equations (17) and (18). Erdős Problems no. 854, second question, supplies the finite-list wording.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the constant-proportion question. Erdős credits Lacampagne and Selfridge with the finite example for the sixth primorial concerning the stronger claim that every even value below the maximum occurs. T. F. Bloom’s index gives the second question in its current wording.",
+        "revision": "6418fef55bc779456d0c79cc46f3699eb2abfc97",
+        "sha256": "9678a34897d24b94474cfab68f02da40d544eb834115981e7915c1e7beb8c96b"
+      },
+      "state": "ready",
+      "target_digest": "a17acae1a9066291296fd09d189fb9e5bdad77b4fc673c1763208c3f797acac6"
     }
   }
 }
